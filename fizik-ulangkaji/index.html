@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulang kaji Fizik K1</title>
+<meta name="claude:search" content="Rangka (mock-up) aplikasi web ulang kaji Fizik Kertas 1 untuk murid Tingkatan 5. Murid log masuk, jawab soalan objektif ikut bab, lihat markah dan papan kemajuan kelas; guru lihat papan pemuka kemajuan setiap murid dan setiap bab. Gaya biru elektrik dengan aksen hijau limau, seperti aplikasi kuiz.">
+<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#0b0f24);--card:light-dark(#fff,#151b3a);--ink:light-dark(#0b0f24,#eef0ff);--mut:light-dark(#5a6180,#a3a9c9);--blue:#2448ff;--lime:#d4ff3a;--red:#ff4d5e;--line:light-dark(#dde2f5,#262e57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.1;margin:0}
+header{background:var(--blue);color:#fff;padding:20px 16px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header h1{font-size:clamp(28px,6vw,44px)}
+header p{margin:6px 0 14px;opacity:.85}
+.tag{display:inline-block;background:var(--lime);color:#0b0f24;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:600 15px Inter;border:0;background:transparent;color:#fff;padding:12px 14px;border-radius:12px 12px 0 0;min-height:44px;cursor:pointer;opacity:.8}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:24px 0 48px}
+.v{display:none}.v.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+button.b{font:600 16px Inter;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--blue);color:#fff}
+button.b.l{background:var(--lime);color:#0b0f24}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select{font:16px Inter;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px}
+.bab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue)}
+.opt{display:block;width:100%;text-align:left;font:16px Inter;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:8px 0;cursor:pointer;min-height:44px}
+.opt.ok{border-color:#1fbf6b;background:light-dark(#e6fbef,#0f3324)}.opt.no{border-color:var(--red);background:light-dark(#ffecee,#3a1219)}
+.big{font:700 clamp(40px,9vw,64px)/1 Lexend;color:var(--blue)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.rk{font:700 18px Lexend;width:2em}.nm{flex:1}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 14px Lexend;color:#fff;flex:none}
+.mut{color:var(--mut);font-size:14px}
+.stat{background:var(--blue);color:#fff;border:0}.stat .big{color:var(--lime)}
+.scroll{overflow-x:auto}
+.st4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(45%,200px),1fr));margin-bottom:16px}.st4 .card{margin:0;padding:14px}.st4 .big{font-size:clamp(26px,7vw,44px)}.st4 p{margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+.hm{border-radius:6px;padding:4px 0;font-weight:600;color:#0b0f24}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .6s}}
+</style></head><body>
+<header><div class="wrap">
+<span class="tag">Rangka / contoh sahaja</span>
+<h1>Ulang kaji Fizik Kertas 1</h1>
+<p>Tingkatan 5 · latihan objektif ikut bab · kemajuan kelas secara langsung</p>
+<nav id="nav"><button data-v="murid" class="on">1. Murid</button><button data-v="kelas">2. Papan kelas</button><button data-v="guru">3. Guru</button></nav>
+</div></header>
+<main class="wrap">
+<section class="v on" id="murid"></section>
+<section class="v" id="kelas"></section>
+<section class="v" id="guru"></section>
+<p class="note">Semua nama, soalan dan markah di sini ialah contoh. Versi sebenar akan guna bahan dan skema jawapan cikgu.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const bab=[["Pengukuran",4],["Daya dan Gerakan I",4],["Kegravitian",4],["Haba",4],["Gelombang",5],["Cahaya dan Optik",4],["Daya dan Tekanan",5],["Elektrik",5],["Keelektromagnetan",5],["Elektronik",5],["Fizik Nuklear",5],["Fizik Kuantum",5]];
+const soalan=[
+{q:"Antara berikut, yang manakah kuantiti asas?",o:["Daya","Jisim","Halaju","Tekanan"],a:1},
+{q:"Sebuah kereta bergerak dari pegun dan mencapai 20 m/s dalam 5 s. Berapakah pecutannya?",o:["2 m/s²","4 m/s²","10 m/s²","100 m/s²"],a:1},
+{q:"Prinsip yang menerangkan sistem brek hidraulik ialah",o:["Prinsip Archimedes","Prinsip Bernoulli","Prinsip Pascal","Hukum Hooke"],a:2}];
+const murid=[["Aisyah",92,11],["Daniel",88,10],["Mei Ling",85,12],["Harith",80,8],["Kavitha",76,9],["Irfan",70,7],["Nurul",64,6],["Adam",51,4]];
+const warna=["#2448ff","#ff4d5e","#1fbf6b","#9b5cff","#ff8a1f","#00a3c4","#e0409b","#6b7a99"];
+const av=(n,i)=>`<span class="av" style="background:${warna[i%8]}">${n[0]}</span>`;
+let nama="",bi=0,si=0,betul=0;
+
+function home(){
+ if(!nama){$("#murid").innerHTML=`<div class="grid"><div class="card"><h2>Masuk kelas</h2><p class="mut">Murid tulis nama & kelas. Tiada kata laluan rumit.</p>
+ <label>Nama<input id="n" value="Siti" autocomplete="off"></label><label>Kelas<select><option>5 Sains 1</option><option>5 Sains 2</option></select></label>
+ <button class="b" id="go">Masuk</button></div>
+ <div class="card stat"><p>Kelas cikgu minggu ini</p><div class="big">27/32</div><p>murid sudah mula ulang kaji</p></div></div>`;
+ $("#go").onclick=()=>{nama=$("#n").value.trim()||"Murid";home()};return}
+ $("#murid").innerHTML=`<div class="card bab"><div><h2>Hai ${esc(nama)}!</h2><p class="mut">Pilih bab untuk latihan. 10 soalan setiap set.</p></div><span class="tag">🔥 3 hari berturut</span></div>
+ <div class="grid">${bab.map((b,i)=>{const p=[90,70,40,100,20,0,60,0,30,0,0,0][i];return`<div class="card"><div class="bab"><div><span class="mut">T${b[1]} · Bab ${i+1}</span><h3>${b[0]}</h3></div><button class="b ${p?'':'l'}" data-b="${i}">${p?'Sambung':'Mula'}</button></div><div class="bar"><i style="width:${p}%"></i></div><span class="mut">${p}% selesai</span></div>`}).join('')}</div>`;
+ document.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{bi=+x.dataset.b;si=0;betul=0;kuiz()});
+}
+function kuiz(){
+ if(si>=soalan.length){$("#murid").innerHTML=`<div class="card" style="text-align:center"><p class="mut">${bab[bi][0]}</p><div class="big">${betul}/${soalan.length}</div><p>Markah dihantar ke guru & papan kelas secara automatik.</p><button class="b" id="bk">Kembali ke senarai bab</button></div>`;$("#bk").onclick=home;return}
+ const s=soalan[si];
+ $("#murid").innerHTML=`<div class="card"><div class="bab"><span class="mut">${bab[bi][0]} · Soalan ${si+1}/${soalan.length}</span><span class="tag">⏱ 1:00</span></div><div class="bar"><i style="width:${si/soalan.length*100}%"></i></div>
+ <h3 style="margin:18px 0 8px">${s.q}</h3>${s.o.map((o,i)=>`<button class="opt" data-o="${i}"><b>${"ABCD"[i]}</b>&nbsp; ${o}</button>`).join('')}<div id="fb"></div></div>`;
+ document.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{
+  const k=+x.dataset.o;document.querySelectorAll(".opt").forEach((y,i)=>{y.disabled=true;if(i===s.a)y.classList.add("ok")});
+  if(k===s.a)betul++;else x.classList.add("no");
+  $("#fb").innerHTML=`<p><b>${k===s.a?"Betul!":"Kurang tepat."}</b> Skema: ${"ABCD"[s.a]}. <span class="mut">(Penerangan ringkas dari skema cikgu dipaparkan di sini.)</span></p><button class="b" id="nx">Seterusnya</button>`;
+  $("#nx").onclick=()=>{si++;kuiz()}})
+}
+function kelas(){
+ $("#kelas").innerHTML=`<div class="grid"><div class="card"><h2>Kedudukan kelas</h2><p class="mut">Purata markah semua set yang dijawab</p>
+ ${murid.map((m,i)=>`<div class="row"><span class="rk">${i+1}</span>${av(m[0],i)}<span class="nm">${m[0]}<div class="bar"><i style="width:${m[1]}%"></i></div></span><b>${m[1]}%</b></div>`).join('')}</div>
+ <div><div class="card stat"><p>Bab paling dikuasai kelas</p><h2 style="color:var(--lime)">Haba · 84%</h2></div>
+ <div class="card"><h3>Aktiviti terkini</h3>${[["Aisyah","Elektrik","9/10","5 min lalu"],["Daniel","Gelombang","8/10","12 min lalu"],["Mei Ling","Fizik Nuklear","10/10","1 jam lalu"]].map((a,i)=>`<div class="row">${av(a[0],i)}<span class="nm">${a[0]} siapkan <b>${a[1]}</b><br><span class="mut">${a[3]}</span></span><b>${a[2]}</b></div>`).join('')}</div>
+ <div class="card"><h3>Lencana</h3><p>🏅 Bintang Gelombang · ⚡ Raja Elektrik · 🔥 7 hari berturut</p></div></div></div>`;
+}
+function guru(){
+ const sk=[[95,90,88,92,85],[90,85,80,95,70],[88,80,90,85,75],[85,75,70,90,60],[80,70,72,88,50],[75,60,65,80,55],[70,55,60,75,40],[60,40,45,70,30]];
+ const c=v=>`hsl(${v*1.2},85%,62%)`;
+ $("#guru").innerHTML=`<div class="st4">${[["27/32","murid aktif"],["74%","purata kelas"],["412","set dijawab"],["Keelektromagnetan","bab paling lemah"]].map(s=>`<div class="card stat"><div class="big" style="${s[0].length>6?'font-size:18px':''}">${s[0]}</div><p>${s[1]}</p></div>`).join('')}</div>
+ <div class="card"><div class="bab"><h2>Peta kekuatan murid ikut bab</h2><button class="b l">Muat turun Excel</button></div><p class="mut">Merah = perlu bantuan. Klik nama untuk lihat jawapan setiap soalan.</p>
+ <div class="scroll"><table><tr><th>Murid</th><th>Pengukuran</th><th>Daya & Gerakan</th><th>Haba</th><th>Gelombang</th><th>Elektromagnet</th></tr>
+ ${murid.map((m,i)=>`<tr><td>${m[0]}</td>${sk[i].map(v=>`<td><div class="hm" style="background:${c(v)}">${v}</div></td>`).join('')}</tr>`).join('')}</table></div></div>
+ <div class="grid"><div class="card"><h3>Soalan paling ramai salah</h3>${[["Keelektromagnetan S7","68% salah"],["Gelombang S3","55% salah"],["Daya & Tekanan S9","49% salah"]].map(q=>`<div class="row"><span class="nm">${q[0]}</span><b style="color:var(--red)">${q[1]}</b></div>`).join('')}</div>
+ <div class="card"><h3>Urus bahan</h3><p class="mut">Muat naik soalan & skema (Excel / Google Sheet / PDF yang saya tukar), buka atau tutup set, tetapkan tarikh akhir.</p><button class="b">+ Tambah set soalan</button></div></div>`;
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll("nav button,.v").forEach(x=>x.classList.remove("on"));e.target.classList.add("on");$("#"+v).classList.add("on")};
+home();kelas();guru();
+}
+</script></body></html>
