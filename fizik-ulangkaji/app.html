@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulang Kaji Fizik K1</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#0b0f24;--mut:#5a6180;--blue:#2448ff;--lime:#d4ff3a;--red:#ff4d5e;--green:#1fbf6b;--line:#dde2f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15;margin:0}
+header{background:var(--blue);color:#fff;padding:16px 16px 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header h1{font-size:clamp(24px,6vw,36px)}
+header .who{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 10px;opacity:.9;font-size:14px}
+header .who button{background:transparent;border:1px solid #fff8;color:#fff;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+nav{display:flex;gap:4px}
+nav button{font:600 15px Inter;border:0;background:transparent;color:#fff;padding:12px 14px;border-radius:12px 12px 0 0;min-height:44px;cursor:pointer;opacity:.8}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.b{font:600 16px Inter;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--blue);color:#fff}
+.b.l{background:var(--lime);color:var(--ink)}.b.g{background:var(--line);color:var(--ink)}
+.b:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select{font:16px Inter;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:6px 0 14px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px;display:flex}.bar i{display:block;height:100%;background:var(--green)}.bar i.x{background:var(--red)}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--lime);color:var(--ink);font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px}
+.bab{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.bab h3{font-size:18px;margin:2px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.nums button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.nums .ok{background:var(--green);color:#fff;border:0}.nums .no{background:var(--red);color:#fff;border:0}
+.zw{overflow-x:auto;border-radius:10px}.zw.z .qimg{width:220%;max-width:none}.qimg{width:100%;cursor:zoom-in;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:120px;display:block}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.opts button{min-height:56px;font:700 22px Lexend;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.opts .ok{border-color:var(--green);background:#e6fbef}.opts .no{border-color:var(--red);background:#ffecee}
+.fb{padding:12px 14px;border-radius:12px;margin-bottom:10px;font-weight:600}.fb.ok{background:#e6fbef}.fb.no{background:#ffecee}
+.nav2{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.big{font:700 clamp(32px,8vw,48px)/1 Lexend;color:var(--lime)}
+.stat{background:var(--blue);color:#fff;border:0}.stat p{margin:6px 0 0}
+.st4{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(45%,170px),1fr));margin-bottom:14px}.st4 .card{margin:0;padding:14px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px Lexend;color:#fff;flex:none}
+.rk{font:700 17px Lexend;width:1.8em;text-align:center}.nm{flex:1}
+.me{background:#eef1ff;border-radius:10px;padding-inline:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+th{font-weight:600;font-size:12px;vertical-align:bottom}
+.hm{border-radius:6px;padding:3px 2px;font-weight:600;min-width:34px}
+.err{color:var(--red);font-weight:600}
+.load{padding:40px;text-align:center;color:var(--mut)}
+.v{display:none}.v.on{display:block}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+</style></head><body>
+<header><div class="wrap">
+<h1>Ulang Kaji Fizik K1</h1>
+<div class="who"><span id="who">Pecutan Akhir SPM 2026 · 400 soalan</span><button id="out" hidden>Log keluar</button></div>
+<nav id="nav" hidden><button data-v="latih" class="on">Latihan</button><button data-v="kelas">Papan kelas</button><button data-v="guru">Guru</button></nav>
+</div></header>
+<main class="wrap">
+<section id="login" class="v on"><div class="load">Memuatkan…</div></section>
+<section id="latih" class="v"></section>
+<section id="kelas" class="v"></section>
+<section id="guru" class="v"></section>
+</main>
+<script>
+{
+const BASE='%%BASE%%';
+const CH=[{"t":4,"n":"Pengukuran","b":1,"a":1,"z":12},{"t":4,"n":"Daya dan Gerakan I","b":2,"a":13,"z":68},{"t":4,"n":"Kegravitian","b":3,"a":69,"z":96},{"t":4,"n":"Haba","b":4,"a":97,"z":126},{"t":4,"n":"Gelombang","b":5,"a":127,"z":171},{"t":4,"n":"Cahaya dan Optik","b":6,"a":172,"z":213},{"t":5,"n":"Daya dan Gerakan II","b":1,"a":214,"z":241},{"t":5,"n":"Tekanan","b":2,"a":242,"z":285},{"t":5,"n":"Keelektrikan","b":3,"a":286,"z":314},{"t":5,"n":"Keelektromagnetan","b":4,"a":315,"z":340},{"t":5,"n":"Elektronik","b":5,"a":341,"z":364},{"t":5,"n":"Fizik Nuklear","b":6,"a":365,"z":381},{"t":5,"n":"Fizik Kuantum","b":7,"a":382,"z":400}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pendek=n=>String(n).toLowerCase().split(/\s+/).filter(w=>!/^(bin|binti|bt|b)$/.test(w)).slice(0,2).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+const warna=["#2448ff","#ff4d5e","#1fbf6b","#9b5cff","#ff8a1f","#00a3c4","#e0409b","#6b7a99"];
+const av=(n,i)=>`<span class="av" style="background:${warna[i%8]}">${esc(pendek(n).charAt(0))}</span>`;
+const babOf=q=>CH.findIndex(c=>q>=c.a&&q<=c.z);
+const lama=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'baru tadi':m<60?m+' min lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
+const call=(a,p)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e&&e.message?e.message:String(e))).api(a,p||{}));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+let S={token:null,nama:'',key:null,done:{},bab:null,q:null,guruPin:null,guruData:null};
+let CK=null;const imgCache={};
+async function setKey(b64){CK=await crypto.subtle.importKey('raw',Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}
+function img(name){
+ if(!imgCache[name])imgCache[name]=(async()=>{
+  const r=await fetch(BASE+'data/'+name+'.bin');if(!r.ok)throw new Error('Gambar tidak dapat dimuat');
+  const b=new Uint8Array(await r.arrayBuffer());
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},CK,b.slice(12));
+  return URL.createObjectURL(new Blob([d],{type:'image/webp'}));
+ })().catch(e=>{delete imgCache[name];throw e});
+ return imgCache[name];
+}
+async function showImg(el,name){el.removeAttribute('src');el.alt='Memuatkan…';try{el.src=await img(name);el.alt='Soalan'}catch(e){el.alt='Gagal memuat gambar. Semak internet dan cuba lagi.'}}
+
+function view(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id===v));window.scrollTo(0,0);
+ if(v==='kelas')kelas();if(v==='guru')guru();}
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(v){if(v==='latih'){S.bab=null;S.q=null;latih()}view(v)}};
+$('#out').onclick=()=>{store.set('tok',null);S={token:null,nama:'',key:null,done:{},bab:null,q:null};$('#nav').hidden=true;$('#out').hidden=true;$('#who').textContent='Pecutan Akhir SPM 2026 · 400 soalan';login();view('login')};
+
+async function login(){
+ const el=$('#login');
+ el.innerHTML='<div class="load">Memuatkan…</div>';
+ let names=[];try{names=await call('names')}catch(e){el.innerHTML=`<div class="card err">${esc(e)}</div>`;return}
+ el.innerHTML=`<div class="grid"><div class="card"><h2>Log masuk murid</h2><p class="mut">Pilih nama anda dan taip 4 digit akhir nombor kad pengenalan.</p>
+ <label>Nama<select id="ln"><option value="">— pilih nama —</option>${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>
+ <label>4 digit akhir IC<input id="lic" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="cth. 1234"></label>
+ <button class="b" id="lgo">Masuk</button> <p id="lmsg" class="err"></p></div>
+ <div class="card stat"><p>Cara guna</p><h2 style="color:var(--lime);margin:6px 0">Pilih bab → jawab → lihat skema</h2><p>Markah jawapan pertama anda dikira dan dikongsi di papan kelas.</p><p style="margin-top:14px"><button class="b l" id="lguru">Saya guru</button></p></div></div>`;
+ $('#lguru').onclick=()=>{$('#nav').hidden=true;view('guru')};
+ $('#lgo').onclick=async()=>{
+  const n=$('#ln').value,ic=$('#lic').value.trim();
+  if(!n||!/^\d{4}$/.test(ic)){$('#lmsg').textContent='Pilih nama dan taip 4 digit.';return}
+  $('#lgo').disabled=true;$('#lmsg').textContent='';
+  try{const r=await call('login',{nama:n,ic});store.set('tok',r.token);await masuk(r.token)}
+  catch(e){$('#lmsg').textContent=e;$('#lgo').disabled=false}
+ };
+}
+async function masuk(token){
+ const r=await call('me',{token});
+ S.token=token;S.nama=r.nama;S.done=r.done||{};await setKey(r.key);
+ $('#who').textContent='Hai, '+pendek(r.nama)+'!';$('#nav').hidden=false;$('#out').hidden=false;
+ latih();view('latih');
+}
+
+function statBab(c){let a=0,b=0;for(let q=c.a;q<=c.z;q++){const d=S.done[q];if(d){a++;if(d[1])b++}}return{a,b,n:c.z-c.a+1}}
+function latih(){
+ const el=$('#latih');
+ if(S.q)return soalan();
+ if(S.bab!=null)return senaraiQ();
+ let A=0,B=0;for(const q in S.done){A++;if(S.done[q][1])B++}
+ const kad=t=>CH.map((c,i)=>[c,i]).filter(x=>x[0].t===t).map(([c,i])=>{const s=statBab(c);return`<button class="card bab" data-i="${i}"><span class="mut">T${c.t} · Bab ${c.b} · ${s.n} soalan</span><h3>${esc(c.n)}</h3>
+ <div class="bar"><i style="width:${s.b/s.n*100}%"></i><i class="x" style="width:${(s.a-s.b)/s.n*100}%"></i></div><span class="mut">${s.a}/${s.n} dijawab · ${s.b} betul</span></button>`}).join('');
+ el.innerHTML=`<div class="st4"><div class="card stat"><div class="big">${A}</div><p>soalan dijawab (daripada 400)</p></div><div class="card stat"><div class="big">${A?Math.round(B/A*100):0}%</div><p>ketepatan jawapan pertama</p></div></div>
+ <h2 style="margin:6px 0 10px">Tingkatan 4</h2><div class="grid">${kad(4)}</div><h2 style="margin:18px 0 10px">Tingkatan 5</h2><div class="grid">${kad(5)}</div>`;
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{S.bab=+b.dataset.i;senaraiQ();window.scrollTo(0,0)});
+}
+function senaraiQ(){
+ const c=CH[S.bab],s=statBab(c);
+ let first=c.a;for(let q=c.a;q<=c.z;q++)if(!S.done[q]){first=q;break}
+ const nums=[];for(let q=c.a;q<=c.z;q++){const d=S.done[q];nums.push(`<button data-q="${q}" class="${d?(d[1]?'ok':'no'):''}" aria-label="Soalan ${q}">${q}</button>`)}
+ $('#latih').innerHTML=`<div class="card"><button class="b g" id="bk">← Semua bab</button>
+ <h2 style="margin:14px 0 4px">${esc(c.n)}</h2><p class="mut">T${c.t} Bab ${c.b} · ${s.a}/${s.n} dijawab · ${s.b} betul. Hijau = betul, merah = salah.</p>
+ <p><button class="b l" id="go">${s.a===s.n?'Ulang dari awal':s.a?'Sambung (soalan '+first+')':'Mula'}</button></p><div class="nums">${nums.join('')}</div></div>`;
+ $('#bk').onclick=()=>{S.bab=null;latih()};
+ $('#go').onclick=()=>{S.q=first;soalan()};
+ $('#latih').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.q=+b.dataset.q;soalan()});
+}
+function soalan(){
+ const q=S.q,c=CH[babOf(q)],d=S.done[q];
+ $('#latih').innerHTML=`<div class="card"><div class="nav2"><button class="b g" id="bk">← ${esc(c.n)}</button><span class="tag" style="align-self:center">Soalan ${q} · ${q-c.a+1}/${c.z-c.a+1}</span></div>
+ <p class="mut" style="margin:10px 0 4px">Tekan gambar untuk besarkan / kecilkan.</p><div class="zw"><img class="qimg" id="qi"></div><div class="opts">${'ABCD'.split('').map(x=>`<button data-c="${x}">${x}</button>`).join('')}</div>
+ <div id="fb"></div><div class="nav2"><button class="b g" id="pv" ${q<=c.a?'disabled':''}>← Sebelum</button><button class="b" id="nx">${q>=c.z?'Tamat bab':'Seterusnya →'}</button></div></div>`;
+ showImg($('#qi'),'q'+q);
+ if(q<c.z)img('q'+(q+1)).catch(()=>{});
+ $('#bk').onclick=()=>{S.q=null;senaraiQ();window.scrollTo(0,0)};
+ $('#pv').onclick=()=>{S.q=q-1;soalan();window.scrollTo(0,0)};
+ $('#nx').onclick=()=>{if(q>=c.z){S.q=null;senaraiQ()}else{S.q=q+1;soalan()}window.scrollTo(0,0)};
+ const btns=[...document.querySelectorAll('.opts button')];
+ if(d)tunjuk(d[0],d[3]||null,true);
+ btns.forEach(b=>b.onclick=async()=>{
+  const pilih=b.dataset.c;btns.forEach(x=>x.disabled=true);$('#fb').innerHTML='<p class="mut">Menyemak…</p>';
+  try{const r=await call('answer',{token:S.token,q,c:pilih});
+   if(!S.done[q])S.done[q]=[pilih,r.betul,Date.now(),r.jawapan];else S.done[q][3]=r.jawapan;
+   tunjuk(pilih,r.jawapan,false)}
+  catch(e){$('#fb').innerHTML=`<p class="err">${esc(e)}</p>`;btns.forEach(x=>x.disabled=false)}
+ });
+ function tunjuk(pilih,jaw,lalu){
+  if(lalu&&!jaw){$('#fb').innerHTML=`<div class="fb ${d[1]?'ok':'no'}">Jawapan pertama anda: ${esc(d[0])} (${d[1]?'betul':'salah'}). Pilih semula untuk lihat skema.</div>`;return}
+  btns.forEach(x=>{x.disabled=false;x.classList.toggle('ok',x.dataset.c===jaw);x.classList.toggle('no',x.dataset.c===pilih&&pilih!==jaw)});
+  const ok=pilih===jaw;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Betul! 🎉':'Kurang tepat.'} Jawapan: ${jaw}${S.done[q]&&S.done[q][0]!==pilih?' · Markah dikira dari jawapan pertama ('+esc(S.done[q][0])+')':''}</div><p class="mut" style="margin:0 0 6px">Penerangan skema:</p><div class="zw" style="margin-bottom:14px"><img class="qimg" id="si"></div>`;
+  showImg($('#si'),'s'+q);
+ }
+}
+
+async function kelas(){
+ const el=$('#kelas');el.innerHTML='<div class="load">Memuatkan papan kelas…</div>';
+ let r;try{r=await call('board',{token:S.token})}catch(e){el.innerHTML=`<div class="card err">${esc(e)}</div>`;return}
+ const L=r.list.slice().sort((x,y)=>y.b-x.b||y.a-x.a);
+ const aktif=L.filter(x=>x.a).length,tot=L.reduce((s,x)=>s+x.a,0),bet=L.reduce((s,x)=>s+x.b,0);
+ el.innerHTML=`<div class="st4"><div class="card stat"><div class="big">${aktif}/${L.length}</div><p>murid sudah mula</p></div><div class="card stat"><div class="big">${tot}</div><p>soalan dijawab oleh kelas</p></div><div class="card stat"><div class="big">${tot?Math.round(bet/tot*100):0}%</div><p>purata ketepatan kelas</p></div></div>
+ <div class="grid"><div class="card"><h2>Kedudukan kelas</h2><p class="mut">Ikut bilangan jawapan pertama yang betul</p>
+ ${L.map((m,i)=>`<div class="row ${m.n===S.nama?'me':''}"><span class="rk">${m.a?i+1:'–'}</span>${av(m.n,i)}<span class="nm">${esc(pendek(m.n))}<div class="bar"><i style="width:${m.b/4}%"></i><i class="x" style="width:${(m.a-m.b)/4}%"></i></div><span class="mut">${m.a} dijawab · ${m.a?Math.round(m.b/m.a*100):0}% tepat${m.t?' · '+lama(m.t):''}</span></span><b>${m.b}</b></div>`).join('')}</div>
+ <div class="card"><h2>Aktiviti terkini</h2>${r.recent.length?r.recent.map((a,i)=>`<div class="row">${av(a[0],i)}<span class="nm">${esc(pendek(a[0]))} jawab soalan ${a[1]} <span class="mut">(${esc(CH[babOf(a[1])]?.n||'')})</span><br><span class="mut">${lama(a[3])}</span></span><b style="color:${a[2]?'var(--green)':'var(--red)'}">${a[2]?'✓':'✗'}</b></div>`).join(''):'<p class="mut">Belum ada aktiviti.</p>'}</div></div>`;
+}
+
+async function guru(){
+ const el=$('#guru');
+ if(!S.guruPin){
+  el.innerHTML=`<div class="card" style="max-width:420px"><h2>Papan guru</h2><p class="mut">Masukkan PIN guru (ada dalam tab Tetapan Google Sheet).</p><input id="gp" inputmode="numeric" autocomplete="off" type="password"><button class="b" id="gg">Buka</button> ${S.token?'':'<button class="b g" id="gb">Kembali</button>'}<p id="gm" class="err"></p></div>`;
+  $('#gg').onclick=async()=>{try{S.guruData=await call('guru',{pin:$('#gp').value.trim()});S.guruPin=$('#gp').value.trim();if(!CK)await setKey(S.guruData.key);guru()}catch(e){$('#gm').textContent=e}};
+  const gb=$('#gb');if(gb)gb.onclick=()=>view('login');
+  return;
+ }
+ el.innerHTML='<div class="load">Memuatkan…</div>';
+ try{S.guruData=await call('guru',{pin:S.guruPin})}catch(e){el.innerHTML=`<div class="card err">${esc(e)}</div>`;return}
+ const G=S.guruData,M=G.murid;
+ const sel=(d,c)=>{let a=0,b=0;for(let q=c.a;q<=c.z;q++)if(d[q]){a++;if(d[q][1])b++}return[a,b]};
+ const tot=M.map(m=>{const ks=Object.keys(m.d);return[ks.length,ks.filter(q=>m.d[q][1]).length]});
+ const aktif=tot.filter(t=>t[0]).length,A=tot.reduce((s,t)=>s+t[0],0),B=tot.reduce((s,t)=>s+t[1],0);
+ const babS=CH.map(c=>{let a=0,b=0;M.forEach(m=>{const s=sel(m.d,c);a+=s[0];b+=s[1]});return{c,a,b}});
+ const lemah=babS.filter(x=>x.a>=5).sort((x,y)=>x.b/x.a-y.b/y.a)[0];
+ const qs=[];for(let q=1;q<=400;q++){let a=0,w=0;M.forEach(m=>{if(m.d[q]){a++;if(!m.d[q][1])w++}});if(a>=3)qs.push({q,a,w})}
+ qs.sort((x,y)=>y.w/y.a-x.w/x.a||y.a-x.a);
+ const col=(a,b)=>a?`hsl(${Math.round(b/a*120)},80%,${78-Math.min(a,10)*1.5}%)`:'#f0f2fa';
+ const order=M.map((m,i)=>i).sort((x,y)=>tot[y][1]-tot[x][1]);
+ el.innerHTML=`<div class="nav2" style="margin-bottom:12px"><h2>Papan guru</h2><button class="b g" id="gr">Muat semula</button></div>
+ <div class="st4"><div class="card stat"><div class="big">${aktif}/${M.length}</div><p>murid aktif</p></div><div class="card stat"><div class="big">${A?Math.round(B/A*100):0}%</div><p>ketepatan kelas</p></div><div class="card stat"><div class="big">${A}</div><p>jawapan pertama direkod</p></div><div class="card stat"><div class="big" style="font-size:20px;overflow-wrap:anywhere">${lemah?esc(lemah.c.n):'–'}</div><p>bab paling lemah${lemah?' ('+Math.round(lemah.b/lemah.a*100)+'%)':''}</p></div></div>
+ <div class="card"><h3>Peta kekuatan murid ikut bab</h3><p class="mut">Nombor = % betul daripada soalan yang dijawab. Merah = lemah, hijau = kuat, kelabu = belum jawab. Tekan sel untuk lihat jumlah.</p>
+ <div class="scroll"><table><tr><th>Murid</th><th>Jumlah</th>${CH.map(c=>`<th title="${esc(c.n)}">T${c.t}B${c.b}</th>`).join('')}</tr>
+ ${order.map(i=>{const m=M[i],t=tot[i];return`<tr><td>${esc(pendek(m.n))}</td><td><b>${t[1]}</b>/${t[0]}</td>${CH.map(c=>{const s=sel(m.d,c);return`<td><div class="hm" style="background:${col(s[0],s[1])}" title="${s[1]} betul / ${s[0]} dijawab / ${c.z-c.a+1}">${s[0]?Math.round(s[1]/s[0]*100):''}</div></td>`}).join('')}</tr>`}).join('')}
+ <tr><td><b>Kelas</b></td><td><b>${B}</b>/${A}</td>${babS.map(x=>`<td><div class="hm" style="background:${col(x.a,x.b)}">${x.a?Math.round(x.b/x.a*100):''}</div></td>`).join('')}</tr></table></div>
+ <p class="mut">${CH.map(c=>`T${c.t}B${c.b} = ${esc(c.n)}`).join(' · ')}</p></div>
+ <div class="grid"><div class="card"><h3>Soalan paling ramai salah</h3><p class="mut">Sekurang-kurangnya 3 murid menjawab. Tekan untuk lihat soalan.</p>${qs.slice(0,15).map(x=>`<div class="row"><button class="b g" data-gq="${x.q}" style="padding:8px 12px">S${x.q}</button><span class="nm">${esc(CH[babOf(x.q)].n)}<br><span class="mut">${x.w}/${x.a} salah · jawapan ${G.ans.charAt(x.q-1)}</span></span><b style="color:var(--red)">${Math.round(x.w/x.a*100)}%</b></div>`).join('')||'<p class="mut">Belum cukup data.</p>'}</div>
+ <div class="card"><h3>Belum mula</h3><p>${M.filter((m,i)=>!tot[i][0]).map(m=>esc(pendek(m.n))).join(', ')||'Semua murid sudah mula 🎉'}</p><h3 style="margin-top:16px">Aktiviti terkini</h3>${G.recent.map(a=>`<div class="row"><span class="nm">${esc(pendek(a[0]))} · S${a[1]}<br><span class="mut">${lama(a[3])}</span></span><b style="color:${a[2]?'var(--green)':'var(--red)'}">${a[2]?'✓':'✗'}</b></div>`).join('')||'<p class="mut">Belum ada.</p>'}</div></div>
+ <div class="card" id="gview" hidden></div>`;
+ $('#gr').onclick=guru;
+ el.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{const q=+b.dataset.gq,v=$('#gview');v.hidden=false;v.innerHTML=`<h3>Soalan ${q} · jawapan ${G.ans.charAt(q-1)}</h3><img class="qimg" id="gqi" style="margin:10px 0"><img class="qimg" id="gsi">`;showImg($('#gqi'),'q'+q);showImg($('#gsi'),'s'+q);v.scrollIntoView({behavior:'smooth'})});
+}
+
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('qimg')&&e.target.parentNode.classList.contains('zw'))e.target.parentNode.classList.toggle('z')});
+(async()=>{const t=store.get('tok');if(t){try{await masuk(t);return}catch(e){store.set('tok',null)}}login()})();
+}
+</script></body></html>
