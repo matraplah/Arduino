@@ -52,6 +52,11 @@ th{font-weight:600;font-size:12px;vertical-align:bottom}
 .hm{border-radius:6px;padding:3px 2px;font-weight:600;min-width:34px}
 .err{color:var(--red);font-weight:600}
 .load{padding:40px;text-align:center;color:var(--mut)}
+.prog{position:relative;height:22px;border-radius:99px;background:var(--line);margin:34px 0 6px;overflow:visible}
+.prog .me{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:99px;padding:0}
+.prog .pin{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.prog .pin span{position:absolute;top:-20px;transform:translateX(-50%);font:600 12px Inter;white-space:nowrap}
+.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:22px}
 .v{display:none}.v.on{display:block}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
 </style></head><body>
@@ -124,6 +129,25 @@ async function masuk(token){
  latih();view('latih');
 }
 
+let BOARD=null;
+function kadSaya(){
+ if(!BOARD)return '<div class="card" id="saya"><p class="mut">Memuatkan kedudukan anda…</p></div>';
+ const L=BOARD.list.map(x=>x.n===S.nama?Object.assign({},x,{a:Object.keys(S.done).length,b:Object.values(S.done).filter(d=>d[1]).length}):x).sort((x,y)=>y.b-x.b||y.a-x.a);
+ const i=L.findIndex(x=>x.n===S.nama);if(i<0)return "";const me=L[i],top=L[0];
+ const rank=L.filter(x=>x.b>me.b).length+1,max=Math.max(top.b,me.b,1);
+ const atas=L.filter(x=>x.b>me.b).pop();
+ const pct=me.a?Math.round(me.b/me.a*100):0;
+ let msg;
+ if(!me.a)msg='Jawab soalan pertama anda untuk masuk ke papan kelas!';
+ else if(rank===1)msg=L.length>1&&L[1].b===me.b?'Anda seri di tempat pertama. Satu lagi jawapan betul untuk mendahului! 🏆':'Anda di tempat pertama! Teruskan untuk kekal di atas. 🏆';
+ else msg=`Perlu <b>${atas.b-me.b+1}</b> lagi jawapan betul untuk memintas ${esc(pendek(atas.n))} (tempat ${L.filter(x=>x.b>atas.b).length+1}), dan <b>${top.b-me.b+1}</b> lagi untuk menjadi nombor 1.`;
+ return `<div class="card" id="saya"><div class="nav2"><h2>Kedudukan saya</h2><span class="tag">Tempat ${me.a?rank:'–'} / ${L.length}</span></div>
+ <div class="st4" style="margin:12px 0 0"><div><div class="big" style="color:var(--blue)">${me.b}</div><span class="mut">markah (jawapan betul)</span></div><div><div class="big" style="color:var(--blue)">${pct}%</div><span class="mut">ketepatan · ${me.a} dijawab</span></div></div>
+ <div class="prog"><div class="me" style="width:${me.b/max*100}%"></div>${atas&&atas!==top?`<div class="pin" style="left:${atas.b/max*100}%"><span>${esc(pendek(atas.n).split(' ')[0])} ${atas.b}</span></div>`:''}<div class="pin" style="left:calc(${top.b/max*100}% - 3px)"><span style="transform:translateX(-100%)">#1 ${esc(pendek(top.n).split(' ')[0])} ${top.b}</span></div></div>
+ <div class="legend"><span>Anda: ${me.b}</span><span>Purata kelas: ${Math.round(L.filter(x=>x.a).reduce((t,x)=>t+x.b,0)/Math.max(1,L.filter(x=>x.a).length))}</span><span>Tertinggi: ${top.b}</span></div>
+ <p style="margin:12px 0 0">${msg}</p></div>`;
+}
+async function muatBoard(){try{BOARD=await call('board',{token:S.token});const k=$('#saya');if(k)k.outerHTML=kadSaya()}catch(e){const k=$('#saya');if(k)k.innerHTML='<p class="mut">Kedudukan tidak dapat dimuat.</p>'}}
 function statBab(c){let a=0,b=0;for(let q=c.a;q<=c.z;q++){const d=S.done[q];if(d){a++;if(d[1])b++}}return{a,b,n:c.z-c.a+1}}
 function latih(){
  const el=$('#latih');
@@ -132,9 +156,10 @@ function latih(){
  let A=0,B=0;for(const q in S.done){A++;if(S.done[q][1])B++}
  const kad=t=>CH.map((c,i)=>[c,i]).filter(x=>x[0].t===t).map(([c,i])=>{const s=statBab(c);return`<button class="card bab" data-i="${i}"><span class="mut">T${c.t} · Bab ${c.b} · ${s.n} soalan</span><h3>${esc(c.n)}</h3>
  <div class="bar"><i style="width:${s.b/s.n*100}%"></i><i class="x" style="width:${(s.a-s.b)/s.n*100}%"></i></div><span class="mut">${s.a}/${s.n} dijawab · ${s.b} betul</span></button>`}).join('');
- el.innerHTML=`<div class="st4"><div class="card stat"><div class="big">${A}</div><p>soalan dijawab (daripada 400)</p></div><div class="card stat"><div class="big">${A?Math.round(B/A*100):0}%</div><p>ketepatan jawapan pertama</p></div></div>
+ el.innerHTML=`${kadSaya()}
  <h2 style="margin:6px 0 10px">Tingkatan 4</h2><div class="grid">${kad(4)}</div><h2 style="margin:18px 0 10px">Tingkatan 5</h2><div class="grid">${kad(5)}</div>`;
  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{S.bab=+b.dataset.i;senaraiQ();window.scrollTo(0,0)});
+ muatBoard();
 }
 function senaraiQ(){
  const c=CH[S.bab],s=statBab(c);
@@ -178,9 +203,10 @@ function soalan(){
 async function kelas(){
  const el=$('#kelas');el.innerHTML='<div class="load">Memuatkan papan kelas…</div>';
  let r;try{r=await call('board',{token:S.token})}catch(e){el.innerHTML=`<div class="card err">${esc(e)}</div>`;return}
+ BOARD=r;
  const L=r.list.slice().sort((x,y)=>y.b-x.b||y.a-x.a);
  const aktif=L.filter(x=>x.a).length,tot=L.reduce((s,x)=>s+x.a,0),bet=L.reduce((s,x)=>s+x.b,0);
- el.innerHTML=`<div class="st4"><div class="card stat"><div class="big">${aktif}/${L.length}</div><p>murid sudah mula</p></div><div class="card stat"><div class="big">${tot}</div><p>soalan dijawab oleh kelas</p></div><div class="card stat"><div class="big">${tot?Math.round(bet/tot*100):0}%</div><p>purata ketepatan kelas</p></div></div>
+ el.innerHTML=`${kadSaya()}<div class="st4"><div class="card stat"><div class="big">${aktif}/${L.length}</div><p>murid sudah mula</p></div><div class="card stat"><div class="big">${tot}</div><p>soalan dijawab oleh kelas</p></div><div class="card stat"><div class="big">${tot?Math.round(bet/tot*100):0}%</div><p>purata ketepatan kelas</p></div></div>
  <div class="grid"><div class="card"><h2>Kedudukan kelas</h2><p class="mut">Ikut bilangan jawapan pertama yang betul</p>
  ${L.map((m,i)=>`<div class="row ${m.n===S.nama?'me':''}"><span class="rk">${m.a?i+1:'–'}</span>${av(m.n,i)}<span class="nm">${esc(pendek(m.n))}<div class="bar"><i style="width:${m.b/4}%"></i><i class="x" style="width:${(m.a-m.b)/4}%"></i></div><span class="mut">${m.a} dijawab · ${m.a?Math.round(m.b/m.a*100):0}% tepat${m.t?' · '+lama(m.t):''}</span></span><b>${m.b}</b></div>`).join('')}</div>
  <div class="card"><h2>Aktiviti terkini</h2>${r.recent.length?r.recent.map((a,i)=>`<div class="row">${av(a[0],i)}<span class="nm">${esc(pendek(a[0]))} jawab soalan ${a[1]} <span class="mut">(${esc(CH[babOf(a[1])]?.n||'')})</span><br><span class="mut">${lama(a[3])}</span></span><b style="color:${a[2]?'var(--green)':'var(--red)'}">${a[2]?'✓':'✗'}</b></div>`).join(''):'<p class="mut">Belum ada aktiviti.</p>'}</div></div>`;
